@@ -1,6 +1,7 @@
 import axios from "axios";
 import type { AlignedText } from "src/types";
 import { fullMorphToFileName } from "../applicationLogic/mapping/mapFullMorph";
+import { FEEDBACK_HANDLER_KEY, FEEDBACK_HANDLER_URL } from "../constants";
 
 interface missingReport {
 	word: string;
@@ -11,16 +12,20 @@ interface missingReport {
 }
 
 async function reportMissingMorphology(data: missingReport) {
+	if (!FEEDBACK_HANDLER_URL || !FEEDBACK_HANDLER_KEY) {
+		console.warn("Feedback handler is not configured, so nothing was reported");
+		return;
+	}
+
 	try {
 		const config = {
 			method: "post",
 			maxBodyLength: Number.POSITIVE_INFINITY,
-			url: "https://wagwtfeedbackhandler.azurewebsites.net/api/MissingHandler",
+			url: FEEDBACK_HANDLER_URL,
 			headers: {
 				Accept: "*/*",
 				"User-Agent": "GWT",
-				"x-functions-key":
-					"LFRaycifocGWKg-97QV13FFYNxMpXop847cwTlxdgXb2AzFuQXNxbg==",
+				"x-functions-key": FEEDBACK_HANDLER_KEY,
 				"Content-Type": "text/plain",
 			},
 			data: data,
