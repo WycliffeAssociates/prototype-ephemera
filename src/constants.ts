@@ -6,10 +6,9 @@ const DEFAULT_INFORMATIONPANEL_LINE_HEIGHT = 150;
 const DEFAULT_INFORMATIONPANEL_FONT_SIZE = 20;
 const MORPHOLOGY_FILE_PATH =
 	"https://content.bibletranslationtools.org/WycliffeAssociates/en_gwt/raw/branch/master/02_morphology_files";
-const FEEDBACK_HANDLER_URL =
-	"https://wagwtfeedbackhandler.azurewebsites.net/api/MissingHandler";
-const FEEDBACK_HANDLER_KEY =
-	"LFRaycifocGWKg-97QV13FFYNxMpXop847cwTlxdgXb2AzFuQXNxbg==";
+// Set when the site is built. See "Settings" in the README.
+const FEEDBACK_HANDLER_URL = import.meta.env.VITE_FEEDBACK_HANDLER_URL;
+const FEEDBACK_HANDLER_KEY = import.meta.env.VITE_FEEDBACK_HANDLER_KEY;
 const BOOKCHAPTERMENU_OFFSET = "88px";
 const DEFAULT_RESOURCE_LANGUAGE = "en";
 const DEFAULT_RESOURCE_TYPE = "ulb";
